@@ -236,9 +236,10 @@ export function ProjectsBento() {
       </div>
 
       {/* Project Detail Modal */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {selected && (
           <motion.div
+            key="project-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -247,13 +248,14 @@ export function ProjectsBento() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           >
             <motion.div
+              key={selected.id}
               role="dialog"
               aria-modal="true"
               aria-labelledby="modal-project-title"
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 8 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#111113] p-6 shadow-2xl sm:p-8"
             >

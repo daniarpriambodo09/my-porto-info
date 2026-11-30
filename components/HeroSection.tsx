@@ -23,7 +23,7 @@ export function HeroSection() {
   const itemVariants = {
     hidden: prefersReduced
       ? { opacity: 0 }
-      : { opacity: 0, y: 14, filter: "blur(6px)" },
+      : { opacity: 0, y: 20, filter: "blur(8px)" },
     visible: prefersReduced
       ? { opacity: 1, transition: { duration: 0.15 } }
       : {
@@ -107,7 +107,7 @@ export function HeroSection() {
           initial={
             prefersReduced
               ? { opacity: 0 }
-              : { opacity: 0, scale: 0.96, y: 16 }
+              : { opacity: 0, scale: 0.94, y: 20 }
           }
           animate={
             prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }
