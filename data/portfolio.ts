@@ -222,8 +222,28 @@ export const PROJECTS: ProjectItem[] = [
     href: "https://tanyadoc.my.id",
   },
   {
-    id: "crypto",
+    id: "churn-retention-ai",
     index: "05",
+    title: "Churn Retention AI",
+    category: "Personal",
+    filter: "personal",
+    org: "Personal Project · Vercel",
+    role: "AI & Full Stack Developer",
+    period: "Nov 2026",
+    status: "Live",
+    tech: ["Next.js", "TypeScript", "Python", "Machine Learning", "AI"],
+    summary:
+      "Aplikasi AI untuk memprediksi risiko churn pelanggan dan merekomendasikan strategi retensi berbasis data.",
+    points: [
+      "Membangun antarmuka web interaktif untuk memantau profil risiko churn dan insight retensi pelanggan.",
+      "Mengintegrasikan model machine learning dan analisis AI untuk mendukung pengambilan keputusan retensi.",
+      "Telah di-deploy dan dapat diakses langsung melalui https://frontend-one-omega-64.vercel.app/.",
+    ],
+    href: "https://frontend-one-omega-64.vercel.app/",
+  },
+  {
+    id: "crypto",
+    index: "06",
     title: "Crypto Trading Bot Platform",
     category: "Personal",
     filter: "personal",
@@ -244,7 +264,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "culturace",
-    index: "06",
+    index: "07",
     title: "Culturace 2026 — Fun Run Event Website",
     category: "Personal",
     filter: "personal",
@@ -261,7 +281,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "sidesa",
-    index: "07",
+    index: "08",
     title: "SiDesa — Village Development Disparities in East Java",
     category: "Akademik",
     filter: "akademik",
@@ -279,7 +299,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ecoscan",
-    index: "08",
+    index: "09",
     title: "EcoScan — Web-Based Waste Classification with CNN",
     category: "Akademik",
     filter: "akademik",
@@ -297,7 +317,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "langit",
-    index: "09",
+    index: "10",
     title: "Langit.in — Climate Forecasting System for East Java",
     category: "Akademik",
     filter: "akademik",
@@ -315,7 +335,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "erp",
-    index: "10",
+    index: "11",
     title: "ERP Supply Chain Data Mart — Production Module",
     category: "Akademik",
     filter: "akademik",

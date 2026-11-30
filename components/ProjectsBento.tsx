@@ -98,7 +98,19 @@ export function ProjectsBento() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25) }}
               whileHover={{ scale: 1.012 }}
-              className="group relative flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 backdrop-blur-md transition-colors hover:border-blue-500/40 hover:bg-white/[0.045]"
+              onClick={
+                project.href
+                  ? () =>
+                      window.open(
+                        project.href,
+                        "_blank",
+                        "noopener,noreferrer"
+                      )
+                  : undefined
+              }
+              className={`group relative flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 backdrop-blur-md transition-colors hover:border-blue-500/40 hover:bg-white/[0.045] ${
+                project.href ? "cursor-pointer" : ""
+              }`}
             >
               <div className="pointer-events-none absolute -top-20 -right-20 h-40 w-40 rounded-full bg-blue-500/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
@@ -176,6 +188,7 @@ export function ProjectsBento() {
                         href={project.href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition-colors hover:border-emerald-400/50 hover:bg-emerald-400/20"
                       >
                         Live
@@ -184,7 +197,10 @@ export function ProjectsBento() {
                     )}
                     <button
                       type="button"
-                      onClick={() => setSelected(project)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelected(project);
+                      }}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
                     >
                       Detail proyek
