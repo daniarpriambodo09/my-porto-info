@@ -86,8 +86,8 @@ export function TechMarquee() {
 
   return (
     <section
-      id="tech"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+      id="tech-stack"
+      className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24"
     >
       <BlurFade inView>
         <div className="flex flex-col gap-2">

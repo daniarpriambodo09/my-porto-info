@@ -80,7 +80,7 @@ export function ContactSection() {
   return (
     <section
       id="kontak"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24"
     >
       <BlurFade inView>
         <SpotlightCard className="p-6 sm:p-10">

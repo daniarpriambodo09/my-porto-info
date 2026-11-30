@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ExternalLink, X } from "lucide-react";
 import {
@@ -16,6 +16,25 @@ export function ProjectsBento() {
   const [filter, setFilter] = useState<ProjectFilter>("semua");
   const [selected, setSelected] = useState<ProjectItem | null>(null);
 
+  useEffect(() => {
+    if (!selected) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setSelected(null);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selected]);
+
   const visibleProjects = PROJECTS.filter(
     (project) => filter === "semua" || project.domain === filter
   );
@@ -23,7 +42,7 @@ export function ProjectsBento() {
   return (
     <section
       id="proyek"
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+      className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24"
     >
       <BlurFade inView>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -95,19 +114,24 @@ export function ProjectsBento() {
             delay={Math.min(idx * 0.05, 0.25)}
             className="h-full"
           >
-            <SpotlightCard
-              onClick={
-                project.href
-                  ? () =>
-                      window.open(
-                        project.href,
-                        "_blank",
-                        "noopener,noreferrer"
-                      )
-                  : undefined
-              }
-              className={`h-full p-6 ${project.href ? "cursor-pointer" : ""}`}
+            <motion.div
+              whileTap={{ scale: 0.99 }}
+              transition={{ duration: 0.15 }}
+              className="h-full"
             >
+              <SpotlightCard
+                onClick={
+                  project.href
+                    ? () =>
+                        window.open(
+                          project.href,
+                          "_blank",
+                          "noopener,noreferrer"
+                        )
+                    : undefined
+                }
+                className={`h-full p-6 ${project.href ? "cursor-pointer" : ""}`}
+              >
               <div className="flex h-full flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -206,6 +230,7 @@ export function ProjectsBento() {
                 </div>
               </div>
             </SpotlightCard>
+            </motion.div>
           </BlurFade>
         ))}
       </div>
@@ -219,13 +244,13 @@ export function ProjectsBento() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           >
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="modal-project-title"
-              initial={{ opacity: 0, scale: 0.97, y: 8 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}

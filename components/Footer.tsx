@@ -9,7 +9,7 @@ export function Footer() {
           Framer Motion.
         </p>
         <div className="flex items-center gap-5">
-          <a href="#tech" className="transition-colors hover:text-[#FAFAFA]">
+          <a href="#tech-stack" className="transition-colors hover:text-[#FAFAFA]">
             Tech Stack
           </a>
           <a href="#proyek" className="transition-colors hover:text-[#FAFAFA]">

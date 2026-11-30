@@ -7,7 +7,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
-  { label: "Tech Stack", href: "#tech" },
+  { label: "Tech Stack", href: "#tech-stack" },
   { label: "Proyek", href: "#proyek" },
   { label: "Pengalaman", href: "#pengalaman" },
   { label: "Kontak", href: "#kontak" },
@@ -23,7 +23,7 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         aria-label="Navigasi utama"
-        className="flex items-center justify-between rounded-full border border-white/[0.08] bg-[#111113]/85 px-4 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:px-5"
+        className="flex items-center justify-between rounded-full border border-white/10 bg-[#09090B]/80 px-4 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-md sm:px-5"
       >
         <a
           href="#top"
