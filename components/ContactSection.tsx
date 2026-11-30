@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Mail, Send } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { BlurFade } from "@/components/BlurFade";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -57,7 +59,7 @@ export function ContactSection() {
   const socialLinks = [
     {
       label: "GitHub",
-      value: "github.com/daniarpriambodo",
+      value: "github.com/daniarpriambodo09",
       href: PROFILE.githubUrl,
       icon: GitHubIcon,
     },
@@ -80,152 +82,151 @@ export function ContactSection() {
       id="kontak"
       className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 backdrop-blur-md sm:p-10"
-      >
-        <div
-          className="pointer-events-none absolute -top-28 right-0 h-64 w-64 rounded-full bg-blue-500/15 blur-3xl"
-          aria-hidden="true"
-        />
+      <BlurFade inView>
+        <SpotlightCard className="p-6 sm:p-10">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="font-mono text-[12px] uppercase tracking-widest text-zinc-500">
+                Kontak
+              </span>
+              <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-4xl">
+                Ada proyek atau peran yang cocok?
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                Saya siap membantu membangun sistem web end-to-end, alur data,
+                maupun eksperimen machine learning dari awal sampai rilis.
+              </p>
 
-        <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <span className="font-mono text-xs uppercase tracking-widest text-blue-400">
-              Kontak
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Ada proyek atau peran yang cocok?
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Saya siap membantu membangun sistem web end-to-end, alur data,
-              maupun eksperimen machine learning dari awal sampai rilis.
-            </p>
+              <div className="mt-8 space-y-3">
+                {socialLinks.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={
+                        item.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        item.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#09090B] px-4 py-3.5 transition-colors hover:border-white/[0.2]"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#111113] text-zinc-200">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <div className="font-mono text-[12px] text-zinc-500">
+                            {item.label}
+                          </div>
+                          <div className="text-sm font-medium text-[#FAFAFA]">
+                            {item.value}
+                          </div>
+                        </div>
+                      </div>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-zinc-500 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#FAFAFA]"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
 
-            <div className="mt-8 space-y-3">
-              {socialLinks.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      item.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="group flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 transition-colors hover:border-blue-500/40 hover:bg-white/[0.06]"
+            <div className="lg:col-span-7">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-4 rounded-xl border border-white/[0.08] bg-[#09090B] p-6"
+              >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="mb-1.5 block font-mono text-[12px] text-zinc-400"
+                    >
+                      Nama
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Nama lengkap Anda"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#111113] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-1.5 block font-mono text-[12px] text-zinc-400"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="nama@perusahaan.com"
+                      className="w-full rounded-lg border border-white/[0.08] bg-[#111113] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="mb-1.5 block font-mono text-[12px] text-zinc-400"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-blue-400">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-medium text-zinc-400">
-                          {item.label}
-                        </div>
-                        <div className="text-sm font-medium text-white">
-                          {item.value}
-                        </div>
-                      </div>
-                    </div>
-                    <ArrowUpRight
-                      className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-400"
+                    Pesan
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    rows={4}
+                    required
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Ceritakan kebutuhan proyek, posisi, atau kolaborasi yang ingin didiskusikan..."
+                    className="w-full resize-none rounded-lg border border-white/[0.08] bg-[#111113] px-4 py-2.5 text-sm text-[#FAFAFA] placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                  <motion.button
+                    type="submit"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.2 }}
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#FAFAFA] px-6 py-2.5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
+                  >
+                    Kirim Pesan
+                    <Send
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                  </a>
-                );
-              })}
+                  </motion.button>
+
+                  {submitted && (
+                    <p
+                      role="status"
+                      className="inline-flex items-center gap-1.5 font-mono text-[12px] text-emerald-400"
+                    >
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                      Aplikasi email dibuka. Terima kasih!
+                    </p>
+                  )}
+                </div>
+              </form>
             </div>
           </div>
-
-          <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#07090e]/80 p-6"
-            >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-medium text-zinc-300"
-                  >
-                    Nama
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Nama lengkap Anda"
-                    className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-medium text-zinc-300"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nama@perusahaan.com"
-                    className="w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-medium text-zinc-300"
-                >
-                  Pesan
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Ceritakan kebutuhan proyek, posisi, atau kolaborasi yang ingin didiskusikan..."
-                  className="w-full resize-none rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(59,130,246,0.35)] transition-all hover:bg-blue-400 active:scale-[0.98]"
-                >
-                  Kirim Pesan
-                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-
-                {submitted && (
-                  <p
-                    role="status"
-                    className="inline-flex items-center gap-1.5 text-xs text-emerald-400"
-                  >
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    Aplikasi email dibuka. Terima kasih!
-                  </p>
-                )}
-              </div>
-            </form>
-          </div>
-        </div>
-      </motion.div>
+        </SpotlightCard>
+      </BlurFade>
     </section>
   );
 }

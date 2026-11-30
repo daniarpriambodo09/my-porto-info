@@ -1,12 +1,13 @@
 export type ProjectCategory = "Magang" | "Akademik" | "Personal";
-export type ProjectFilter = "semua" | "magang" | "akademik" | "personal";
+export type ProjectFilter = "semua" | "fullstack" | "ai-data";
 
 export interface ProjectItem {
   id: string;
   index: string;
   title: string;
   category: ProjectCategory;
-  filter: Exclude<ProjectFilter, "semua">;
+  domain: Exclude<ProjectFilter, "semua">;
+  filter: "magang" | "akademik" | "personal";
   org: string;
   role: string;
   period: string;
@@ -116,9 +117,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const PROJECT_FILTERS: { id: ProjectFilter; label: string }[] = [
   { id: "semua", label: "Semua" },
-  { id: "magang", label: "Magang" },
-  { id: "akademik", label: "Akademik" },
-  { id: "personal", label: "Personal" },
+  { id: "fullstack", label: "Full-Stack" },
+  { id: "ai-data", label: "AI & Data" },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -127,6 +127,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "01",
     title: "Work Permit & Document Procedure System",
     category: "Magang",
+    domain: "fullstack",
     filter: "magang",
     org: "PT. Jatim Autocomp Indonesia (PT JAI)",
     role: "Full Stack Web Developer Intern",
@@ -150,6 +151,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "02",
     title: "E-Checksheet — Production Floor QA App",
     category: "Magang",
+    domain: "fullstack",
     filter: "magang",
     org: "PT. Jatim Autocomp Indonesia (PT JAI)",
     role: "Full Stack Web Developer Intern",
@@ -168,6 +170,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "03",
     title: "Beyond AI — Clinical Conversation Summarization",
     category: "Akademik",
+    domain: "ai-data",
     filter: "akademik",
     org: "Proyek Akhir (Skripsi)",
     role: "AI & Full Stack Engineer",
@@ -195,6 +198,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "04",
     title: "TanyaDoc — Enterprise Document RAG",
     category: "Personal",
+    domain: "ai-data",
     filter: "personal",
     org: "Personal Project · tanyadoc.my.id",
     role: "AI & Full Stack Engineer",
@@ -226,6 +230,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "05",
     title: "Churn Retention AI",
     category: "Personal",
+    domain: "ai-data",
     filter: "personal",
     org: "Personal Project · Vercel",
     role: "AI & Full Stack Developer",
@@ -246,6 +251,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "06",
     title: "Crypto Trading Bot Platform",
     category: "Personal",
+    domain: "fullstack",
     filter: "personal",
     org: "Personal Project",
     role: "Full Stack & Quant Developer",
@@ -267,6 +273,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "07",
     title: "Culturace 2026 — Fun Run Event Website",
     category: "Personal",
+    domain: "fullstack",
     filter: "personal",
     org: "Masjid Merah Fun Run",
     role: "Website & Proposal Lead",
@@ -284,6 +291,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "08",
     title: "SiDesa — Village Development Disparities in East Java",
     category: "Akademik",
+    domain: "ai-data",
     filter: "akademik",
     org: "Analisis Data · GIS",
     role: "Data & GIS Analyst",
@@ -302,6 +310,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "09",
     title: "EcoScan — Web-Based Waste Classification with CNN",
     category: "Akademik",
+    domain: "ai-data",
     filter: "akademik",
     org: "Computer Vision",
     role: "ML Engineer",
@@ -320,6 +329,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "10",
     title: "Langit.in — Climate Forecasting System for East Java",
     category: "Akademik",
+    domain: "ai-data",
     filter: "akademik",
     org: "Time-series ML",
     role: "Data Scientist",
@@ -338,6 +348,7 @@ export const PROJECTS: ProjectItem[] = [
     index: "11",
     title: "ERP Supply Chain Data Mart — Production Module",
     category: "Akademik",
+    domain: "ai-data",
     filter: "akademik",
     org: "Data Engineering",
     role: "Data Engineer",

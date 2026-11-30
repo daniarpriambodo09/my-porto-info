@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 const siteUrl = "https://my-first-porto.desainpakeai.com";
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
+  themeColor: "#09090B",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#050507] text-zinc-100 selection:bg-blue-500/30 selection:text-blue-200">
+      <body className="min-h-full flex flex-col bg-[#09090B] text-[#FAFAFA] selection:bg-white/20 selection:text-white">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
