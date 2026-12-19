@@ -1,9 +1,6 @@
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+## UI/UX Design Rules — Anti-AI Slop ("Unslop")
+- **No Generic KPI / Bento Stat Grids:** Jangan membuat baris 3–4 kotak metrik seragam (angka besar + label kecil + ikon lucide di pojok kanan) kecuali diminta eksplisit. Tampilkan metrik secara inline di header atau caption monospace tipis.
+- **Editorial Whitespace & Restraint:** Hindari membungkus setiap blok teks di dalam kotak border bertumpuk (`border` di dalam `border`). Gunakan kontras tipografi, spasi, dan garis pembatas tipis (`border-t` / `border-b`).
+- **Strict Monochrome Palette:** Gunakan dasar Obsidian (`#09090B`), permukaan halus (`#111113`), border `rgba(255,255,255,0.08)`, teks utama `#FAFAFA`, dan sekunder `#A1A1AA`. Gunakan aksen `#34D399` hanya untuk status *Live* atau titik aktif.
+- **No Redundant Text or Icons:** Hapus ikon dekoratif yang tidak menambah makna, badge ganda yang mengulang informasi, dan teks placeholder panjang.
+- **Tactile & Purposeful Motion:** Gunakan `framer-motion` hanya untuk transisi bermakna (scroll-linked SVG path, `layoutId` indicator, GPU-accelerated `transform`/`opacity`). Hindari efek *floating loop*, *bounce* berlebihan, atau animasi lambat > 0.5s.

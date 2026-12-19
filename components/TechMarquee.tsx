@@ -97,10 +97,6 @@ export function TechMarquee() {
           <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-4xl">
             Teknologi yang saya gunakan sehari-hari
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-zinc-400 sm:text-base">
-            Kombinasi framework web modern, backend API berkinerja tinggi, dan
-            ekosistem machine learning untuk membawa ide hingga produksi.
-          </p>
         </div>
       </BlurFade>
 

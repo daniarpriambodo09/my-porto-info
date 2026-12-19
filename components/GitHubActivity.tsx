@@ -2,9 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Calendar, Flame, GitCommit, Trophy } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BlurFade } from "@/components/BlurFade";
-import { SpotlightCard } from "@/components/SpotlightCard";
 
 type ContributionLevel = 0 | 1 | 2 | 3 | 4;
 
@@ -72,12 +71,6 @@ function formatTooltipDate(dateStr: string): string {
   return `${d} ${TOOLTIP_MONTHS[m - 1] ?? ""} ${y}`;
 }
 
-function formatShortDate(dateStr: string): string {
-  const [, m, d] = dateStr.split("-").map(Number);
-  if (!m || !d) return "—";
-  return `${d} ${MONTH_NAMES[m - 1] ?? ""}`;
-}
-
 export function GitHubActivity() {
   const [year, setYear] = useState<number>(AVAILABLE_YEARS[0]);
   const [cache, setCache] = useState<Record<number, ContributionsPayload>>({});
@@ -136,7 +129,6 @@ export function GitHubActivity() {
     };
   }, [year, cache]);
 
-  // Tutup floating tooltip saat halaman di-scroll
   useEffect(() => {
     if (!hovered) return;
     function clearTooltip() {
@@ -207,26 +199,37 @@ export function GitHubActivity() {
   return (
     <section
       id="github-activity"
-      className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 py-8 sm:px-6 sm:py-12"
+      className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6 sm:py-16"
     >
       <BlurFade inView>
-        <SpotlightCard className="p-5 sm:p-7">
-          {/* Header & Year Selector */}
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="border-y border-white/[0.08] py-10 sm:py-12">
+          {/* Header, Inline Metadata & Year Selector */}
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono text-[12px] uppercase tracking-widest text-zinc-500">
                 GITHUB ACTIVITY
               </span>
-              <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-3xl">
-                Konsistensi kode sepanjang tahun
-              </h2>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-3xl">
+                  Konsistensi kode sepanjang tahun
+                </h2>
+                {isLoading && !activeData ? (
+                  <span className="inline-block h-4 w-40 animate-pulse rounded bg-white/[0.06] align-middle" />
+                ) : (
+                  <span className="font-mono text-xs text-zinc-400">
+                    {activeData
+                      ? `${activeData.total.toLocaleString("en-US")} contributions in ${year}`
+                      : `0 contributions in ${year}`}
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Year Selector Pill Toggle */}
             <div
               role="tablist"
               aria-label="Pilih tahun kontribusi GitHub"
-              className="inline-flex self-start rounded-full border border-white/[0.08] bg-[#09090B] p-1 sm:self-auto"
+              className="inline-flex self-start rounded-full border border-white/[0.08] bg-[#111113] p-1 sm:self-auto"
             >
               {AVAILABLE_YEARS.map((itemYear) => {
                 const active = year === itemYear;
@@ -264,119 +267,13 @@ export function GitHubActivity() {
             </div>
           </div>
 
-          {/* Mini Bento Stats */}
-          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {/* 1. Total Contributions */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#09090B]/90 p-4">
-              <div className="flex items-center justify-between text-zinc-500">
-                <span className="font-mono text-[11px] uppercase tracking-wider">
-                  Total Contributions
-                </span>
-                <GitCommit className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
-              </div>
-              {isLoading && !activeData ? (
-                <div className="mt-2.5 h-7 w-24 animate-pulse rounded-md bg-white/[0.06]" />
-              ) : (
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
-                    {activeData ? activeData.total.toLocaleString("id-ID") : "—"}
-                  </span>
-                  <span className="font-mono text-[11px] text-zinc-500">
-                    di {year}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* 2. Longest Streak */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#09090B]/90 p-4">
-              <div className="flex items-center justify-between text-zinc-500">
-                <span className="font-mono text-[11px] uppercase tracking-wider">
-                  Longest Streak
-                </span>
-                <Trophy className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
-              </div>
-              {isLoading && !activeData ? (
-                <div className="mt-2.5 h-7 w-20 animate-pulse rounded-md bg-white/[0.06]" />
-              ) : (
-                <div className="mt-2 flex items-baseline gap-1.5">
-                  <span className="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
-                    {activeData ? activeData.longestStreak : "—"}
-                  </span>
-                  <span className="font-mono text-[11px] text-zinc-500">
-                    hari
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* 3. Current Streak */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#09090B]/90 p-4">
-              <div className="flex items-center justify-between text-zinc-500">
-                <span className="font-mono text-[11px] uppercase tracking-wider">
-                  Current Streak
-                </span>
-                <Flame
-                  className={`h-3.5 w-3.5 ${
-                    activeData && activeData.currentStreak > 0
-                      ? "text-emerald-400"
-                      : "text-zinc-400"
-                  }`}
-                  aria-hidden="true"
-                />
-              </div>
-              {isLoading && !activeData ? (
-                <div className="mt-2.5 h-7 w-20 animate-pulse rounded-md bg-white/[0.06]" />
-              ) : (
-                <div className="mt-2 flex items-baseline gap-1.5">
-                  <span className="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
-                    {activeData ? activeData.currentStreak : "—"}
-                  </span>
-                  <span className="font-mono text-[11px] text-zinc-500">
-                    hari
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* 4. Peak Day */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#09090B]/90 p-4">
-              <div className="flex items-center justify-between text-zinc-500">
-                <span className="font-mono text-[11px] uppercase tracking-wider">
-                  Peak Day
-                </span>
-                <Calendar className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
-              </div>
-              {isLoading && !activeData ? (
-                <div className="mt-2.5 h-7 w-24 animate-pulse rounded-md bg-white/[0.06]" />
-              ) : (
-                <div className="mt-2 flex items-baseline justify-between gap-2">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
-                      {activeData ? activeData.bestDay.count : "—"}
-                    </span>
-                    <span className="font-mono text-[11px] text-zinc-500">
-                      commit
-                    </span>
-                  </div>
-                  {activeData && activeData.bestDay.count > 0 && (
-                    <span className="font-mono text-[11px] text-zinc-500">
-                      {formatShortDate(activeData.bestDay.date)}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Heatmap Container */}
-          <div className="mt-5 rounded-xl border border-white/[0.08] bg-[#09090B]/80 p-4 sm:p-5">
+          {/* Borderless Heatmap Directly on Canvas */}
+          <div className="mt-8">
             {error && !activeData ? (
               <div className="flex h-[136px] items-center justify-center text-center font-mono text-xs text-zinc-400">
                 {error}
               </div>
             ) : isLoading && !activeData ? (
-              /* Dark Minimalist Skeleton (zero layout shift) */
               <div
                 aria-label="Memuat grafik kontribusi GitHub"
                 className="chatbot-scrollbar overflow-x-auto pb-1"
@@ -415,11 +312,11 @@ export function GitHubActivity() {
               <div className="chatbot-scrollbar overflow-x-auto pb-1">
                 <div className="inline-block min-w-full">
                   {/* Month Labels */}
-                  <div className="mb-2 flex items-center gap-[3px] pl-8">
+                  <div className="mb-2 flex items-center gap-[4px] pl-8">
                     {weeks.map((_, colIdx) => (
                       <div
                         key={`month-${year}-${colIdx}`}
-                        className="relative h-3.5 w-[12px] shrink-0"
+                        className="relative h-3.5 w-[13px] shrink-0"
                       >
                         {monthLabels[colIdx] && (
                           <span className="absolute top-0 left-0 font-mono text-[10px] whitespace-nowrap text-zinc-500">
@@ -434,15 +331,15 @@ export function GitHubActivity() {
                   <div className="flex items-start gap-2">
                     <div
                       aria-hidden="true"
-                      className="grid shrink-0 grid-rows-7 gap-[3px] pr-1 font-mono text-[10px] leading-[12px] text-zinc-500"
+                      className="grid shrink-0 grid-rows-7 gap-[4px] pr-1 font-mono text-[10px] leading-[13px] text-zinc-500"
                     >
-                      <span className="h-[12px]" />
-                      <span className="h-[12px]">Mon</span>
-                      <span className="h-[12px]" />
-                      <span className="h-[12px]">Wed</span>
-                      <span className="h-[12px]" />
-                      <span className="h-[12px]">Fri</span>
-                      <span className="h-[12px]" />
+                      <span className="h-[13px]" />
+                      <span className="h-[13px]">Mon</span>
+                      <span className="h-[13px]" />
+                      <span className="h-[13px]">Wed</span>
+                      <span className="h-[13px]" />
+                      <span className="h-[13px]">Fri</span>
+                      <span className="h-[13px]" />
                     </div>
 
                     <motion.div
@@ -451,7 +348,7 @@ export function GitHubActivity() {
                       whileInView={{ opacity: 1 }}
                       viewport={{ once: true, margin: "-40px" }}
                       transition={{ duration: 0.25 }}
-                      className="flex gap-[3px]"
+                      className="flex gap-[4px]"
                     >
                       {weeks.map((week, colIdx) => (
                         <motion.div
@@ -464,7 +361,7 @@ export function GitHubActivity() {
                             delay: Math.min(colIdx * 0.006, 0.32),
                             ease: "easeOut",
                           }}
-                          className="grid grid-rows-7 gap-[3px]"
+                          className="grid grid-rows-7 gap-[4px]"
                         >
                           {week.map((day, rowIdx) => {
                             if (!day) {
@@ -472,7 +369,7 @@ export function GitHubActivity() {
                                 <span
                                   key={`empty-${colIdx}-${rowIdx}`}
                                   aria-hidden="true"
-                                  className="h-[12px] w-[12px] rounded-[3px] opacity-0"
+                                  className="h-[13px] w-[13px] rounded-[3px] opacity-0"
                                 />
                               );
                             }
@@ -506,7 +403,7 @@ export function GitHubActivity() {
                                   });
                                 }}
                                 onBlur={() => setHovered(null)}
-                                className={`h-[12px] w-[12px] shrink-0 rounded-[3px] transition-transform duration-150 ease-out hover:z-20 hover:scale-125 hover:ring-1 hover:ring-white/40 focus:z-20 focus:scale-125 focus:outline-none ${
+                                className={`h-[13px] w-[13px] shrink-0 rounded-[3px] transition-transform duration-150 ease-out hover:z-20 hover:scale-125 hover:ring-1 hover:ring-white/40 focus:z-20 focus:scale-125 focus:outline-none ${
                                   LEVEL_CLASSES[day.level]
                                 }`}
                               />
@@ -520,8 +417,8 @@ export function GitHubActivity() {
               </div>
             )}
 
-            {/* Compact Footer: Profile Link + Legend */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-3">
+            {/* Minimal Footer: Profile Link + Legend */}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <a
                 href="https://github.com/daniarpriambodo09"
                 target="_blank"
@@ -551,10 +448,10 @@ export function GitHubActivity() {
               </div>
             </div>
           </div>
-        </SpotlightCard>
+        </div>
       </BlurFade>
 
-      {/* Precision Floating Tooltip (outside overflow-x-auto to prevent clipping) */}
+      {/* Precision Floating Tooltip */}
       {hovered && (
         <div
           role="tooltip"
