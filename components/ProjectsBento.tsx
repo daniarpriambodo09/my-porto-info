@@ -53,19 +53,10 @@ export function ProjectsBento() {
       className="mx-auto w-full max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24"
     >
       <BlurFade inView>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-[12px] uppercase tracking-widest text-zinc-500">
-              Proyek Unggulan
-            </span>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-4xl">
-              Karya terpilih &amp; studi kasus
-            </h2>
-            <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
-              Mulai dari aplikasi operasional pabrik, sistem RAG enterprise,
-              peringatan dini pasar modal, hingga klasifikasi citra berbasis AI.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <span className="font-mono text-[12px] uppercase tracking-widest text-zinc-500">
+            Proyek Unggulan
+          </span>
 
           {/* Filter Pills with Framer Motion layoutId */}
           <div
@@ -114,7 +105,7 @@ export function ProjectsBento() {
       </BlurFade>
 
       {/* 3-Column Bento Grid with SpotlightCard */}
-      <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {visibleProjects.map((project, idx) => {
           const hasLiveUrl = Boolean(project.liveUrl);
 

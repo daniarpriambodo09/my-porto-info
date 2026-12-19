@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { TechMarquee } from "@/components/TechMarquee";
+import { GitHubActivity } from "@/components/GitHubActivity";
 import { ProjectsBento } from "@/components/ProjectsBento";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { ContactSection } from "@/components/ContactSection";
@@ -26,6 +27,7 @@ export default function Home() {
         <main className="flex-1">
           <HeroSection />
           <TechMarquee />
+          <GitHubActivity />
           <ProjectsBento />
           <ExperienceTimeline />
           <ContactSection />
