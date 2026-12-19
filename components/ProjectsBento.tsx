@@ -131,22 +131,13 @@ export function ProjectsBento() {
                 className="h-full"
               >
                 <SpotlightCard
-                  onClick={
-                    hasLiveUrl && project.liveUrl
-                      ? () =>
-                          window.open(
-                            project.liveUrl,
-                            "_blank",
-                            "noopener,noreferrer"
-                          )
-                      : () => setSelected(project)
-                  }
+                  onClick={() => setSelected(project)}
                   className="h-full cursor-pointer"
                 >
-                  <div className="flex h-full flex-col">
-                    {/* Render 16:10 Thumbnail HANYA jika proyek memiliki screenshot */}
-                    {project.image && (
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl border-b border-white/[0.08] bg-zinc-900">
+                  {project.image ? (
+                    /* Kartu Proyek Bergambar: Hanya Screenshot 16:10 + Baris Tombol Aksi Tipis */
+                    <div className="flex h-full flex-col">
+                      <div className="relative aspect-[16/10] w-full flex-1 overflow-hidden bg-zinc-900">
                         <Image
                           src={project.image}
                           alt={`Pratinjau ${project.title}`}
@@ -154,15 +145,47 @@ export function ProjectsBento() {
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                           className="object-cover object-top brightness-90 saturate-[0.85] transition-all duration-500 ease-out group-hover:scale-105 group-hover:brightness-100 group-hover:saturate-100"
                         />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111113]/50 to-transparent"
-                        />
                       </div>
-                    )}
 
-                    {/* Card Body */}
-                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div className="flex shrink-0 items-center justify-end gap-2 border-t border-white/[0.08] bg-[#111113] px-3.5 py-2.5">
+                        {hasLiveUrl && project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="group/live inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#FAFAFA] px-3 py-1 text-[11px] font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                              aria-hidden="true"
+                            />
+                            Live
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 transition-transform duration-200 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelected(project);
+                          }}
+                          className="group/btn inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#09090B] px-3 py-1 text-[11px] font-medium text-zinc-200 transition-colors hover:border-white/[0.22] hover:bg-zinc-800/80 hover:text-[#FAFAFA]"
+                        >
+                          Detail
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    /* Kartu Proyek Tanpa Gambar: Kartu Teks Bersih */
+                    <div className="flex h-full flex-col justify-between p-6">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2">
@@ -235,8 +258,8 @@ export function ProjectsBento() {
                                 className="group/live inline-flex items-center gap-1 rounded-full border border-white/[0.12] bg-[#FAFAFA] px-2.5 py-1 text-[11px] font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
                               >
                                 Live
-                                <ExternalLink
-                                  className="h-3 w-3 transition-transform duration-200 group-hover/live:translate-x-0.5"
+                                <ArrowUpRight
+                                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5"
                                   aria-hidden="true"
                                 />
                               </a>
@@ -251,7 +274,7 @@ export function ProjectsBento() {
                             >
                               Detail
                               <ArrowUpRight
-                                className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                                className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                                 aria-hidden="true"
                               />
                             </button>
@@ -259,7 +282,7 @@ export function ProjectsBento() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  )}
                 </SpotlightCard>
               </motion.div>
             </BlurFade>
