@@ -1,8 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, ExternalLink, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  CheckCircle2,
+  Code2,
+  Database,
+  ExternalLink,
+  Layers,
+  Lock,
+  X,
+} from "lucide-react";
 import {
   PROJECT_FILTERS,
   PROJECTS,
@@ -11,6 +22,19 @@ import {
 } from "@/data/portfolio";
 import { BlurFade } from "@/components/BlurFade";
 import { SpotlightCard } from "@/components/SpotlightCard";
+
+function ProjectPlaceholderIcon({ project }: { project: ProjectItem }) {
+  if (project.id === "erp" || project.tech.includes("Pentaho PDI")) {
+    return <Database className="h-6 w-6" aria-hidden="true" />;
+  }
+  if (project.domain === "ai-data") {
+    return <BrainCircuit className="h-6 w-6" aria-hidden="true" />;
+  }
+  if (project.category === "Magang") {
+    return <Layers className="h-6 w-6" aria-hidden="true" />;
+  }
+  return <Code2 className="h-6 w-6" aria-hidden="true" />;
+}
 
 export function ProjectsBento() {
   const [filter, setFilter] = useState<ProjectFilter>("semua");
@@ -55,7 +79,7 @@ export function ProjectsBento() {
             </h2>
             <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
               Mulai dari aplikasi operasional pabrik, sistem RAG enterprise,
-              hingga model prediksi churn dan analisis spasial.
+              peringatan dini pasar modal, hingga klasifikasi citra berbasis AI.
             </p>
           </div>
 
@@ -107,132 +131,178 @@ export function ProjectsBento() {
 
       {/* 3-Column Bento Grid with SpotlightCard */}
       <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {visibleProjects.map((project, idx) => (
-          <BlurFade
-            key={project.id}
-            inView
-            delay={Math.min(idx * 0.05, 0.25)}
-            className="h-full"
-          >
-            <motion.div
-              whileTap={{ scale: 0.99 }}
-              transition={{ duration: 0.15 }}
+        {visibleProjects.map((project, idx) => {
+          const hasLiveUrl = Boolean(project.liveUrl);
+
+          return (
+            <BlurFade
+              key={project.id}
+              inView
+              delay={Math.min(idx * 0.05, 0.25)}
               className="h-full"
             >
-              <SpotlightCard
-                onClick={
-                  project.href
-                    ? () =>
-                        window.open(
-                          project.href,
-                          "_blank",
-                          "noopener,noreferrer"
-                        )
-                    : undefined
-                }
-                className={`h-full p-6 ${project.href ? "cursor-pointer" : ""}`}
+              <motion.div
+                whileTap={{ scale: 0.99 }}
+                transition={{ duration: 0.15 }}
+                className="h-full"
               >
-              <div className="flex h-full flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[12px] text-zinc-500">
-                        {project.index}
-                      </span>
-                      <span className="rounded-full border border-white/[0.08] bg-[#09090B] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
-                        {project.category}
-                      </span>
-                      {project.status && (
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-                            project.status === "Live"
-                              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                              : "border-white/[0.1] bg-white/[0.04] text-zinc-300"
-                          }`}
-                        >
-                          {project.status === "Live" && (
-                            <span
-                              className="h-1.5 w-1.5 rounded-full bg-emerald-400"
-                              aria-hidden="true"
-                            />
-                          )}
-                          {project.status}
-                        </span>
-                      )}
-                    </div>
-                    <span className="font-mono text-[12px] text-zinc-500">
-                      {project.period}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[#FAFAFA]">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-400">
-                    {project.summary}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-col gap-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tech.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-white/[0.08] bg-[#09090B] px-2 py-1 font-mono text-[12px] text-zinc-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                    {project.tech.length > 4 && (
-                      <span className="rounded-md border border-white/[0.08] bg-[#09090B] px-2 py-1 font-mono text-[12px] text-zinc-500">
-                        +{project.tech.length - 4}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
-                    <span className="truncate font-mono text-[12px] text-zinc-500">
-                      {project.org}
-                    </span>
-                    <div className="flex shrink-0 items-center gap-3">
-                      {project.href && (
-                        <a
-                          href={project.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="group/live inline-flex items-center gap-1 rounded-full border border-white/[0.12] bg-[#FAFAFA] px-2.5 py-1 text-[11px] font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
-                        >
-                          Live
-                          <ExternalLink
-                            className="h-3 w-3 transition-transform duration-200 group-hover/live:translate-x-0.5"
-                            aria-hidden="true"
+                <SpotlightCard
+                  onClick={
+                    hasLiveUrl && project.liveUrl
+                      ? () =>
+                          window.open(
+                            project.liveUrl,
+                            "_blank",
+                            "noopener,noreferrer"
+                          )
+                      : () => setSelected(project)
+                  }
+                  className="h-full cursor-pointer"
+                >
+                  <div className="flex h-full flex-col">
+                    {/* 16:10 Project Thumbnail / Minimalist Grid Placeholder */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl border-b border-white/[0.08] bg-zinc-900">
+                      {project.image ? (
+                        <>
+                          <Image
+                            src={project.image}
+                            alt={`Pratinjau ${project.title}`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="object-cover object-top brightness-90 saturate-[0.85] transition-all duration-500 ease-out group-hover:scale-105 group-hover:brightness-100 group-hover:saturate-100"
                           />
-                        </a>
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111113]/50 to-transparent"
+                          />
+                        </>
+                      ) : (
+                        <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#0C0C0E] transition-transform duration-500 ease-out group-hover:scale-105">
+                          {/* Subtle minimalist fine grid */}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,black_30%,transparent_90%)]"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute h-28 w-28 rounded-full bg-white/[0.03] blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                          />
+                          <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.1] bg-[#111113]/90 text-zinc-400 shadow-lg transition-colors duration-300 group-hover:border-white/[0.2] group-hover:text-[#FAFAFA]">
+                            <ProjectPlaceholderIcon project={project} />
+                          </div>
+                          <span className="relative z-10 mt-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 transition-colors duration-300 group-hover:text-zinc-400">
+                            {project.domain === "ai-data"
+                              ? "AI & Data Pipeline"
+                              : "Full-Stack System"}
+                          </span>
+                        </div>
                       )}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelected(project);
-                        }}
-                        className="group/btn inline-flex items-center gap-1 text-xs font-medium text-zinc-300 transition-colors hover:text-[#FAFAFA]"
-                      >
-                        Detail
-                        <ArrowUpRight
-                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </button>
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-[12px] text-zinc-500">
+                              {project.index}
+                            </span>
+                            <span className="rounded-full border border-white/[0.08] bg-[#09090B] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                              {project.category}
+                            </span>
+                            {hasLiveUrl ? (
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                                <span
+                                  className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                                  aria-hidden="true"
+                                />
+                                Live
+                              </span>
+                            ) : project.status ? (
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                                <Lock
+                                  className="h-2.5 w-2.5 text-zinc-400"
+                                  aria-hidden="true"
+                                />
+                                {project.status}
+                              </span>
+                            ) : null}
+                          </div>
+                          <span className="font-mono text-[12px] text-zinc-500">
+                            {project.period}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[#FAFAFA]">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-400">
+                          {project.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 flex flex-col gap-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.tech.slice(0, 4).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md border border-white/[0.08] bg-[#09090B] px-2 py-1 font-mono text-[12px] text-zinc-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                          {project.tech.length > 4 && (
+                            <span className="rounded-md border border-white/[0.08] bg-[#09090B] px-2 py-1 font-mono text-[12px] text-zinc-500">
+                              +{project.tech.length - 4}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
+                          <span className="truncate font-mono text-[12px] text-zinc-500">
+                            {project.org}
+                          </span>
+                          <div className="flex shrink-0 items-center gap-3">
+                            {hasLiveUrl && project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="group/live inline-flex items-center gap-1 rounded-full border border-white/[0.12] bg-[#FAFAFA] px-2.5 py-1 text-[11px] font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
+                              >
+                                Live
+                                <ExternalLink
+                                  className="h-3 w-3 transition-transform duration-200 group-hover/live:translate-x-0.5"
+                                  aria-hidden="true"
+                                />
+                              </a>
+                            )}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelected(project);
+                              }}
+                              className="group/btn inline-flex items-center gap-1 text-xs font-medium text-zinc-300 transition-colors hover:text-[#FAFAFA]"
+                            >
+                              Detail
+                              <ArrowUpRight
+                                className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            </SpotlightCard>
-            </motion.div>
-          </BlurFade>
-        ))}
+                </SpotlightCard>
+              </motion.div>
+            </BlurFade>
+          );
+        })}
       </div>
 
       {/* Project Detail Modal */}
@@ -268,6 +338,23 @@ export function ProjectsBento() {
                     <span className="rounded-full border border-white/[0.08] bg-[#09090B] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
                       {selected.category}
                     </span>
+                    {selected.liveUrl ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                          aria-hidden="true"
+                        />
+                        Live
+                      </span>
+                    ) : selected.status ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-zinc-300">
+                        <Lock
+                          className="h-2.5 w-2.5 text-zinc-400"
+                          aria-hidden="true"
+                        />
+                        {selected.status}
+                      </span>
+                    ) : null}
                     <span className="font-mono text-[12px] text-zinc-400">
                       {selected.period}
                     </span>
@@ -291,6 +378,18 @@ export function ProjectsBento() {
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
+
+              {selected.image && (
+                <div className="relative mt-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-zinc-900">
+                  <Image
+                    src={selected.image}
+                    alt={`Pratinjau ${selected.title}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 672px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              )}
 
               <p className="mt-5 text-sm leading-relaxed text-zinc-300 sm:text-base">
                 {selected.summary}
@@ -332,17 +431,17 @@ export function ProjectsBento() {
                 </div>
               </div>
 
-              {selected.href && (
+              {selected.liveUrl && (
                 <div className="mt-6 flex justify-end border-t border-white/[0.08] pt-5">
                   <motion.a
-                    href={selected.href}
+                    href={selected.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="group inline-flex items-center gap-2 rounded-full bg-[#FAFAFA] px-5 py-2.5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
                   >
-                    Kunjungi Aplikasi ({selected.href.replace(/^https?:\/\//, "")})
+                    Kunjungi Aplikasi ({selected.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")})
                     <ExternalLink
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"

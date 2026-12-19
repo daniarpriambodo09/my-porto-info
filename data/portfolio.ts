@@ -16,7 +16,8 @@ export interface ProjectItem {
   points: string[];
   featured?: boolean;
   status?: string;
-  href?: string;
+  image?: string;
+  liveUrl?: string;
 }
 
 export interface ExperienceItem {
@@ -132,6 +133,9 @@ export const PROJECTS: ProjectItem[] = [
     org: "PT. Jatim Autocomp Indonesia (PT JAI)",
     role: "Full Stack Web Developer Intern",
     period: "Jan 2026 – Jun 2026",
+    status: "Internal (PT JAI)",
+    image: "/images/projects/e-permit-jai.png",
+    liveUrl: undefined,
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Nodemailer"],
     summary:
       "Aplikasi web yang mendigitalkan izin kerja dan prosedur dokumen untuk pekerja internal maupun eksternal.",
@@ -204,6 +208,8 @@ export const PROJECTS: ProjectItem[] = [
     role: "AI & Full Stack Engineer",
     period: "Nov 2026",
     status: "Live",
+    image: "/images/projects/tanyadoc.png",
+    liveUrl: "https://www.tanyadoc.my.id/",
     tech: [
       "Next.js",
       "FastAPI",
@@ -223,11 +229,40 @@ export const PROJECTS: ProjectItem[] = [
       "Manajemen basis pengetahuan idempoten (anti-duplikasi upload & hapus dokumen) serta evaluasi kuantitatif Recall@5 100%.",
     ],
     featured: true,
-    href: "https://tanyadoc.my.id",
+  },
+  {
+    id: "nusarisk",
+    index: "05",
+    title: "NUSARISK — Market Early Warning",
+    category: "Personal",
+    domain: "ai-data",
+    filter: "personal",
+    org: "Personal Project · Vercel",
+    role: "AI & Full Stack Engineer",
+    period: "Dec 2026",
+    status: "Live",
+    image: "/images/projects/market-early-warning.png",
+    liveUrl: "http://market-early-warning.vercel.app/",
+    tech: [
+      "Next.js",
+      "Python",
+      "IndoBERT ONNX",
+      "LightGBM",
+      "Neon PostgreSQL",
+      "Groq LLM",
+    ],
+    summary:
+      "Sistem peringatan dini gejolak pasar modal Indonesia (IHSG & USD/IDR) berbasis fusi multimodal sentimen IndoBERT ONNX INT8 dan LightGBM.",
+    points: [
+      "Pipeline micro-batch 15 menit yang mengumpulkan data intraday IHSG (^JKSE), USD/IDR, RSS berita ekonomi, dan komentar YouTube ke Neon PostgreSQL.",
+      "Inferensi sentimen IndoBERT terkuantisasi ONNX INT8 yang dipadukan dengan klasifikasi 3 rezim risiko LightGBM (4-Fold CV), IsolationForest, dan Granger Causality.",
+      "Konsol pemantauan real-time Next.js dilengkapi simulasi What-If, replay historis, dan asisten analis pasar berbasis AI.",
+    ],
+    featured: true,
   },
   {
     id: "churn-retention-ai",
-    index: "05",
+    index: "06",
     title: "Churn Retention AI",
     category: "Personal",
     domain: "ai-data",
@@ -236,6 +271,7 @@ export const PROJECTS: ProjectItem[] = [
     role: "AI & Full Stack Developer",
     period: "Nov 2026",
     status: "Live",
+    liveUrl: "https://frontend-one-omega-64.vercel.app/",
     tech: ["Next.js", "TypeScript", "Python", "Machine Learning", "AI"],
     summary:
       "Aplikasi AI untuk memprediksi risiko churn pelanggan dan merekomendasikan strategi retensi berbasis data.",
@@ -244,33 +280,40 @@ export const PROJECTS: ProjectItem[] = [
       "Mengintegrasikan model machine learning dan analisis AI untuk mendukung pengambilan keputusan retensi.",
       "Telah di-deploy dan dapat diakses langsung melalui https://frontend-one-omega-64.vercel.app/.",
     ],
-    href: "https://frontend-one-omega-64.vercel.app/",
   },
   {
     id: "crypto",
-    index: "06",
-    title: "Crypto Trading Bot Platform",
+    index: "07",
+    title: "Crypto Trading Bot — Binance MACD Dashboard",
     category: "Personal",
     domain: "fullstack",
     filter: "personal",
-    org: "Personal Project",
+    org: "Personal Project · Vercel",
     role: "Full Stack & Quant Developer",
     period: "Nov 2026 – sekarang",
-    status: "In Progress",
-    tech: ["FastAPI", "PostgreSQL", "ccxt", "Binance Testnet", "Next.js", "pytest"],
+    status: "Live",
+    image: "/images/projects/binance-macd.png",
+    liveUrl: "https://binance-macd-dashboard.vercel.app/",
+    tech: [
+      "Next.js",
+      "TradingView Charts",
+      "Binance Testnet",
+      "Neon PostgreSQL",
+      "FastAPI",
+      "ccxt",
+    ],
     summary:
-      "Platform webhook yang memvalidasi sinyal trading masuk lalu mengeksekusi order secara aman.",
+      "Terminal eksekusi sinyal MACD crossover otomatis (Paper Trading & Binance Spot Testnet) dengan proteksi idempotensi berbasis PostgreSQL.",
     points: [
-      "Platform webhook yang memvalidasi sinyal trading masuk (secret/signature) dan menangani duplikat secara idempoten.",
-      "Mengeksekusi order dalam mode paper-trading dan di Binance testnet melalui ccxt.",
-      "Fitur manajemen risiko: leverage, partial take profit, cut loss, dan pratinjau harga likuidasi, tercakup unit test.",
-      "Dasbor Next.js untuk aturan strategi, posisi, dan laporan performa.",
+      "Evaluasi sinyal MACD crossover berbasis confirmed candle close (anti-repainting) pada multi-symbol dan multi-timeframe dengan TradingView Lightweight Charts.",
+      "Eksekusi ganda Paper Trading (simulasi aman) dan signed MARKET order ke Binance Spot Testnet lengkap dengan pemantauan latensi API.",
+      "Idempotensi deterministik tingkat database di Neon PostgreSQL untuk mencegah eksekusi order duplikat saat reload maupun cold-start, disertai audit log penuh.",
     ],
     featured: true,
   },
   {
     id: "culturace",
-    index: "07",
+    index: "08",
     title: "Culturace 2026 — Fun Run Event Website",
     category: "Personal",
     domain: "fullstack",
@@ -288,7 +331,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "sidesa",
-    index: "08",
+    index: "09",
     title: "SiDesa — Village Development Disparities in East Java",
     category: "Akademik",
     domain: "ai-data",
@@ -307,15 +350,18 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ecoscan",
-    index: "09",
+    index: "10",
     title: "EcoScan — Web-Based Waste Classification with CNN",
     category: "Akademik",
     domain: "ai-data",
     filter: "akademik",
-    org: "Computer Vision",
+    org: "Computer Vision · Vercel",
     role: "ML Engineer",
     period: "Sep 2025 – Dec 2025",
-    tech: ["Python", "TensorFlow", "PyTorch", "CNN"],
+    status: "Live",
+    image: "/images/projects/ecoscan.png",
+    liveUrl: "https://trash-project-5ct6.vercel.app/",
+    tech: ["Python", "TensorFlow", "PyTorch", "CNN", "Next.js"],
     summary:
       "Klasifikasi sampah berbasis CNN yang terintegrasi ke aplikasi web secara real-time.",
     points: [
@@ -326,7 +372,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "langit",
-    index: "10",
+    index: "11",
     title: "Langit.in — Climate Forecasting System for East Java",
     category: "Akademik",
     domain: "ai-data",
@@ -345,7 +391,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "erp",
-    index: "11",
+    index: "12",
     title: "ERP Supply Chain Data Mart — Production Module",
     category: "Akademik",
     domain: "ai-data",

@@ -5,6 +5,7 @@ import { ProjectsBento } from "@/components/ProjectsBento";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { PortfolioChatbot } from "@/components/PortfolioChatbot";
 
 export default function Home() {
   return (
@@ -31,6 +32,8 @@ export default function Home() {
         </main>
         <Footer />
       </div>
+
+      <PortfolioChatbot />
     </div>
   );
 }
