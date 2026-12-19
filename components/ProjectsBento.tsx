@@ -5,12 +5,8 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
-  BrainCircuit,
   CheckCircle2,
-  Code2,
-  Database,
   ExternalLink,
-  Layers,
   Lock,
   X,
 } from "lucide-react";
@@ -22,19 +18,6 @@ import {
 } from "@/data/portfolio";
 import { BlurFade } from "@/components/BlurFade";
 import { SpotlightCard } from "@/components/SpotlightCard";
-
-function ProjectPlaceholderIcon({ project }: { project: ProjectItem }) {
-  if (project.id === "erp" || project.tech.includes("Pentaho PDI")) {
-    return <Database className="h-6 w-6" aria-hidden="true" />;
-  }
-  if (project.domain === "ai-data") {
-    return <BrainCircuit className="h-6 w-6" aria-hidden="true" />;
-  }
-  if (project.category === "Magang") {
-    return <Layers className="h-6 w-6" aria-hidden="true" />;
-  }
-  return <Code2 className="h-6 w-6" aria-hidden="true" />;
-}
 
 export function ProjectsBento() {
   const [filter, setFilter] = useState<ProjectFilter>("semua");
@@ -59,9 +42,10 @@ export function ProjectsBento() {
     };
   }, [selected]);
 
+  // Selalu utamakan proyek dengan gambar screenshot di baris atas pada setiap filter
   const visibleProjects = PROJECTS.filter(
     (project) => filter === "semua" || project.domain === filter
-  );
+  ).sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)));
 
   return (
     <section
@@ -160,44 +144,22 @@ export function ProjectsBento() {
                   className="h-full cursor-pointer"
                 >
                   <div className="flex h-full flex-col">
-                    {/* 16:10 Project Thumbnail / Minimalist Grid Placeholder */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl border-b border-white/[0.08] bg-zinc-900">
-                      {project.image ? (
-                        <>
-                          <Image
-                            src={project.image}
-                            alt={`Pratinjau ${project.title}`}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover object-top brightness-90 saturate-[0.85] transition-all duration-500 ease-out group-hover:scale-105 group-hover:brightness-100 group-hover:saturate-100"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111113]/50 to-transparent"
-                          />
-                        </>
-                      ) : (
-                        <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#0C0C0E] transition-transform duration-500 ease-out group-hover:scale-105">
-                          {/* Subtle minimalist fine grid */}
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,black_30%,transparent_90%)]"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute h-28 w-28 rounded-full bg-white/[0.03] blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-                          />
-                          <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.1] bg-[#111113]/90 text-zinc-400 shadow-lg transition-colors duration-300 group-hover:border-white/[0.2] group-hover:text-[#FAFAFA]">
-                            <ProjectPlaceholderIcon project={project} />
-                          </div>
-                          <span className="relative z-10 mt-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 transition-colors duration-300 group-hover:text-zinc-400">
-                            {project.domain === "ai-data"
-                              ? "AI & Data Pipeline"
-                              : "Full-Stack System"}
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                    {/* Render 16:10 Thumbnail HANYA jika proyek memiliki screenshot */}
+                    {project.image && (
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl border-b border-white/[0.08] bg-zinc-900">
+                        <Image
+                          src={project.image}
+                          alt={`Pratinjau ${project.title}`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover object-top brightness-90 saturate-[0.85] transition-all duration-500 ease-out group-hover:scale-105 group-hover:brightness-100 group-hover:saturate-100"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#111113]/50 to-transparent"
+                        />
+                      </div>
+                    )}
 
                     {/* Card Body */}
                     <div className="flex flex-1 flex-col justify-between p-6">
@@ -327,7 +289,7 @@ export function ProjectsBento() {
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#111113] p-6 shadow-2xl sm:p-8"
+              className="chatbot-scrollbar relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#111113] p-6 shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

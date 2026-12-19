@@ -6,10 +6,11 @@ import {
   useState,
   type FormEvent,
   type KeyboardEvent,
-  type ReactNode,
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { RotateCcw, Send, Sparkles, X } from "lucide-react";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 interface ChatMessage {
   id: string;
@@ -25,67 +26,97 @@ const QUICK_PROMPTS = [
   "Pengalaman magang di PT JAI",
 ] as const;
 
-function renderFormattedLine(line: string): ReactNode[] {
-  const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
-  return tokens.map((token, idx) => {
-    if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
+const MARKDOWN_COMPONENTS: Components = {
+  p: ({ children }) => (
+    <p className="mb-2 text-[13px] leading-relaxed text-zinc-200 last:mb-0">
+      {children}
+    </p>
+  ),
+  h1: ({ children }) => (
+    <h3 className="mt-3 mb-1.5 text-[13px] font-semibold text-white first:mt-0">
+      {children}
+    </h3>
+  ),
+  h2: ({ children }) => (
+    <h3 className="mt-3 mb-1.5 text-[13px] font-semibold text-white first:mt-0">
+      {children}
+    </h3>
+  ),
+  h3: ({ children }) => (
+    <h3 className="mt-3 mb-1.5 text-[13px] font-semibold text-white first:mt-0">
+      {children}
+    </h3>
+  ),
+  h4: ({ children }) => (
+    <h4 className="mt-3 mb-1.5 text-[13px] font-semibold text-white first:mt-0">
+      {children}
+    </h4>
+  ),
+  ul: ({ children }) => (
+    <ul className="my-1.5 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-zinc-200 marker:text-zinc-500">
+      {children}
+    </ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="my-1.5 list-decimal space-y-1 pl-4 text-[13px] leading-relaxed text-zinc-200 marker:text-zinc-400">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+  strong: ({ children }) => (
+    <strong className="font-semibold text-white">{children}</strong>
+  ),
+  em: ({ children }) => <em className="italic text-zinc-100">{children}</em>,
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-zinc-100 underline decoration-white/30 underline-offset-2 transition-colors hover:text-white hover:decoration-white"
+    >
+      {children}
+    </a>
+  ),
+  pre: ({ children }) => (
+    <pre className="chatbot-scrollbar my-2 overflow-x-auto rounded-lg border border-white/10 bg-[#09090B] p-2.5 font-mono text-[12px] leading-relaxed text-zinc-100">
+      {children}
+    </pre>
+  ),
+  code: ({ className, children }) => {
+    const isBlock = Boolean(className) || String(children).includes("\n");
+    if (isBlock) {
       return (
-        <strong key={idx} className="font-semibold text-[#FAFAFA]">
-          {token.slice(2, -2)}
-        </strong>
+        <code className="font-mono text-[12px] text-zinc-100">{children}</code>
       );
     }
-    if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
-      return (
-        <code
-          key={idx}
-          className="rounded border border-white/[0.1] bg-[#09090B] px-1 py-0.5 font-mono text-[11px] text-zinc-200"
-        >
-          {token.slice(1, -1)}
-        </code>
-      );
-    }
-    return <span key={idx}>{token}</span>;
-  });
-}
-
-function FormattedMessage({ content }: { content: string }) {
-  const lines = content.split("\n");
-  return (
-    <div className="space-y-1.5 leading-relaxed">
-      {lines.map((rawLine, idx) => {
-        const line = rawLine.trimEnd();
-        if (!line.trim()) {
-          return <div key={idx} className="h-1" />;
-        }
-        const bulletMatch = line.match(/^\s*[-*•]\s+(.*)$/);
-        if (bulletMatch) {
-          return (
-            <div key={idx} className="flex items-start gap-2">
-              <span
-                className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-400"
-                aria-hidden="true"
-              />
-              <span>{renderFormattedLine(bulletMatch[1])}</span>
-            </div>
-          );
-        }
-        const numberedMatch = line.match(/^\s*(\d+\.)\s+(.*)$/);
-        if (numberedMatch) {
-          return (
-            <div key={idx} className="flex items-start gap-2">
-              <span className="shrink-0 font-mono text-[11px] text-zinc-400">
-                {numberedMatch[1]}
-              </span>
-              <span>{renderFormattedLine(numberedMatch[2])}</span>
-            </div>
-          );
-        }
-        return <p key={idx}>{renderFormattedLine(line)}</p>;
-      })}
+    return (
+      <code className="rounded bg-zinc-800/80 px-1.5 py-0.5 font-mono text-[12px] text-zinc-100">
+        {children}
+      </code>
+    );
+  },
+  table: ({ children }) => (
+    <div className="chatbot-scrollbar my-2 overflow-x-auto rounded-lg border border-white/10">
+      <table className="w-full border-collapse text-left">{children}</table>
     </div>
-  );
-}
+  ),
+  thead: ({ children }) => (
+    <thead className="border-b border-white/10 bg-white/[0.04]">
+      {children}
+    </thead>
+  ),
+  th: ({ children }) => (
+    <th className="px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap text-zinc-100">
+      {children}
+    </th>
+  ),
+  td: ({ children }) => (
+    <td className="border-t border-white/[0.06] px-2.5 py-1.5 text-[11px] text-zinc-300">
+      {children}
+    </td>
+  ),
+  hr: () => <hr className="my-2.5 border-white/10" />,
+};
 
 export function PortfolioChatbot() {
   const [open, setOpen] = useState(false);
@@ -215,7 +246,7 @@ export function PortfolioChatbot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 flex h-[480px] max-h-[calc(100dvh-6.5rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111113]/95 shadow-2xl backdrop-blur-xl"
+            className="mb-3 flex h-[520px] max-h-[calc(100dvh-6.5rem)] w-[380px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111113]/95 shadow-2xl backdrop-blur-xl sm:w-[400px]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#09090B]/80 px-4 py-3">
@@ -261,15 +292,15 @@ export function PortfolioChatbot() {
               </div>
             </div>
 
-            {/* Messages Area */}
-            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3.5 text-xs">
+            {/* Messages Area with Custom Thin Dark Scrollbar */}
+            <div className="chatbot-scrollbar flex-1 space-y-3 overflow-y-auto px-4 py-3.5">
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col justify-between py-1">
-                  <div className="rounded-xl border border-white/[0.08] bg-[#09090B]/80 p-3.5">
+                  <div className="rounded-xl border border-white/[0.08] bg-zinc-900/70 p-3.5">
                     <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
                       Monochrome Editorial Assistant
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-300">
                       Halo! Tanyakan apa saja seputar pengalaman, studi kasus
                       proyek, atau keahlian teknis{" "}
                       <span className="font-medium text-[#FAFAFA]">
@@ -290,7 +321,7 @@ export function PortfolioChatbot() {
                           type="button"
                           onClick={() => void sendMessage(prompt)}
                           disabled={isLoading}
-                          className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#09090B] px-3 py-2.5 text-left text-xs text-zinc-300 transition-colors hover:border-white/[0.18] hover:bg-zinc-900 hover:text-[#FAFAFA] disabled:opacity-50"
+                          className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#09090B] px-3.5 py-2.5 text-left text-[12.5px] text-zinc-300 transition-colors hover:border-white/[0.18] hover:bg-zinc-900 hover:text-[#FAFAFA] disabled:opacity-50"
                         >
                           <span>{prompt}</span>
                           <span
@@ -305,7 +336,7 @@ export function PortfolioChatbot() {
                   </div>
                 </div>
               ) : (
-                <>
+                <div className="space-y-3">
                   {messages.map((msg) => (
                     <div
                       key={msg.id}
@@ -313,21 +344,20 @@ export function PortfolioChatbot() {
                         msg.role === "user" ? "justify-end" : "justify-start"
                       }`}
                     >
-                      <div
-                        className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${
-                          msg.role === "user"
-                            ? "rounded-br-sm bg-[#FAFAFA] text-[#09090B]"
-                            : "rounded-bl-sm border border-white/[0.08] bg-[#09090B] text-zinc-200"
-                        }`}
-                      >
-                        {msg.role === "assistant" ? (
-                          <FormattedMessage content={msg.content} />
-                        ) : (
-                          <p className="leading-relaxed whitespace-pre-wrap">
+                      {msg.role === "user" ? (
+                        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#FAFAFA] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#09090B]">
+                          <p className="whitespace-pre-wrap">{msg.content}</p>
+                        </div>
+                      ) : (
+                        <div className="max-w-[90%] overflow-hidden rounded-2xl rounded-tl-sm border border-white/[0.08] bg-zinc-900/90 px-3.5 py-3 text-zinc-200">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            components={MARKDOWN_COMPONENTS}
+                          >
                             {msg.content}
-                          </p>
-                        )}
-                      </div>
+                          </ReactMarkdown>
+                        </div>
+                      )}
                     </div>
                   ))}
 
@@ -336,7 +366,7 @@ export function PortfolioChatbot() {
                     <div className="flex justify-start">
                       <div
                         aria-label="Asisten sedang mengetik"
-                        className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-white/[0.08] bg-[#09090B] px-3.5 py-3"
+                        className="inline-flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-white/[0.08] bg-zinc-900/90 px-3.5 py-3"
                       >
                         {[0, 1, 2].map((dot) => (
                           <motion.span
@@ -354,7 +384,7 @@ export function PortfolioChatbot() {
                       </div>
                     </div>
                   )}
-                </>
+                </div>
               )}
 
               {errorMsg && (
@@ -382,7 +412,7 @@ export function PortfolioChatbot() {
                   disabled={isLoading}
                   placeholder="Tanya seputar proyek atau skill..."
                   aria-label="Ketik pertanyaan tentang Daniar"
-                  className="w-full bg-transparent py-1 text-xs text-[#FAFAFA] placeholder:text-zinc-500 focus:outline-none disabled:opacity-50"
+                  className="w-full bg-transparent py-1 text-[13px] text-[#FAFAFA] placeholder:text-zinc-500 focus:outline-none disabled:opacity-50"
                 />
                 <button
                   type="submit"
@@ -413,7 +443,9 @@ export function PortfolioChatbot() {
           whileTap={{ scale: 0.97 }}
           aria-expanded={open}
           aria-label={
-            open ? "Tutup asisten Tanya tentang Daniar" : "Buka asisten Tanya tentang Daniar"
+            open
+              ? "Tutup asisten Tanya tentang Daniar"
+              : "Buka asisten Tanya tentang Daniar"
           }
           className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-zinc-900 px-4 py-3 text-xs font-medium text-white shadow-xl transition-colors hover:bg-zinc-800"
         >
