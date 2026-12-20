@@ -385,7 +385,11 @@ export function ExperienceTimeline() {
                             }));
                           }
                         }}
-                        className="object-cover object-center brightness-90 saturate-[0.88] transition-all duration-300 ease-out group-hover/img:scale-[1.03] group-hover/img:brightness-100 group-hover/img:saturate-100"
+                        className={`object-cover ${
+                          useFallbackImg[active.experience.id]
+                            ? "object-top"
+                            : active.experience.imagePosition || "object-center"
+                        } brightness-90 saturate-[0.88] transition-all duration-300 ease-out group-hover/img:scale-[1.03] group-hover/img:brightness-100 group-hover/img:saturate-100`}
                       />
                     </div>
                   </div>

@@ -31,6 +31,7 @@ export interface ExperienceItem {
   current?: boolean;
   image?: string;
   fallbackImage?: string;
+  imagePosition?: string;
 }
 
 export interface SkillGroup {
@@ -407,6 +408,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: "Politeknik Elektronika Negeri Surabaya (PENS)",
     type: "Akademik",
     image: "/images/projects/sidesa.png",
+    imagePosition: "object-top",
     description:
       "Mengerjakan rangkaian proyek analitik: SiDesa (GIS), EcoScan (CNN), Langit.in (Time-Series), dan ERP Supply Chain Data Mart (ETL).",
     highlights: [
@@ -423,6 +425,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     current: true,
     image: "/images/timeline/jai-team.jpg",
     fallbackImage: "/images/projects/e-permit-jai.png",
+    imagePosition: "object-[50%_78%]",
     description:
       "Merancang dan mengembangkan sistem internal pabrik berskala produksi menggunakan Next.js, TypeScript, dan PostgreSQL.",
     highlights: [
@@ -438,6 +441,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: "Proyek Mandiri",
     type: "Personal",
     image: "/images/projects/tanyadoc.png",
+    imagePosition: "object-top",
     description:
       "Mengembangkan sistem AI dan aplikasi full-stack siap produksi: Crypto Trading Bot / Binance MACD Dashboard, TanyaDoc (Enterprise Document RAG), NUSARISK, dan Churn Retention AI.",
     highlights: [

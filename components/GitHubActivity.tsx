@@ -29,10 +29,10 @@ const AVAILABLE_YEARS = [2026, 2025, 2024] as const;
 
 const LEVEL_CLASSES: Record<ContributionLevel, string> = {
   0: "bg-white/[0.04]",
-  1: "bg-emerald-950/90 border border-emerald-500/20",
-  2: "bg-emerald-800/80",
-  3: "bg-emerald-600/90",
-  4: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.45)]",
+  1: "bg-emerald-950/90 border border-emerald-500/20 text-emerald-100/90 font-medium",
+  2: "bg-emerald-800/80 text-emerald-100/90 font-medium",
+  3: "bg-emerald-600/90 text-zinc-950 font-semibold",
+  4: "bg-emerald-400 text-zinc-950 font-semibold shadow-[0_0_8px_rgba(52,211,153,0.45)]",
 };
 
 const MONTH_NAMES = [
@@ -290,7 +290,7 @@ export function GitHubActivity() {
                   <div className="flex items-start gap-2">
                     <div className="flex flex-col gap-[3px] pt-0.5 pr-1">
                       {Array.from({ length: 7 }).map((_, r) => (
-                        <div key={r} className="h-[12px] w-6" />
+                        <div key={r} className="h-[15px] w-6 sm:h-4" />
                       ))}
                     </div>
                     <div className="flex flex-1 justify-between gap-[3px]">
@@ -299,7 +299,7 @@ export function GitHubActivity() {
                           {Array.from({ length: 7 }).map((__, r) => (
                             <div
                               key={r}
-                              className="h-[12px] w-[12px] animate-pulse rounded-[3px] bg-white/[0.04]"
+                              className="h-[15px] w-[15px] animate-pulse rounded-[3px] bg-white/[0.04] sm:h-4 sm:w-4"
                             />
                           ))}
                         </div>
@@ -312,11 +312,11 @@ export function GitHubActivity() {
               <div className="chatbot-scrollbar overflow-x-auto pb-1">
                 <div className="inline-block min-w-full">
                   {/* Month Labels */}
-                  <div className="mb-2 flex items-center gap-[4px] pl-8">
+                  <div className="mb-2 flex items-center gap-[3px] pl-8">
                     {weeks.map((_, colIdx) => (
                       <div
                         key={`month-${year}-${colIdx}`}
-                        className="relative h-3.5 w-[13px] shrink-0"
+                        className="relative h-3.5 w-[15px] shrink-0 sm:w-4"
                       >
                         {monthLabels[colIdx] && (
                           <span className="absolute top-0 left-0 font-mono text-[10px] whitespace-nowrap text-zinc-500">
@@ -331,15 +331,15 @@ export function GitHubActivity() {
                   <div className="flex items-start gap-2">
                     <div
                       aria-hidden="true"
-                      className="grid shrink-0 grid-rows-7 gap-[4px] pr-1 font-mono text-[10px] leading-[13px] text-zinc-500"
+                      className="grid shrink-0 grid-rows-7 gap-[3px] pr-1 font-mono text-[10px] leading-[15px] text-zinc-500 sm:leading-4"
                     >
-                      <span className="h-[13px]" />
-                      <span className="h-[13px]">Mon</span>
-                      <span className="h-[13px]" />
-                      <span className="h-[13px]">Wed</span>
-                      <span className="h-[13px]" />
-                      <span className="h-[13px]">Fri</span>
-                      <span className="h-[13px]" />
+                      <span className="h-[15px] sm:h-4" />
+                      <span className="h-[15px] sm:h-4">Mon</span>
+                      <span className="h-[15px] sm:h-4" />
+                      <span className="h-[15px] sm:h-4">Wed</span>
+                      <span className="h-[15px] sm:h-4" />
+                      <span className="h-[15px] sm:h-4">Fri</span>
+                      <span className="h-[15px] sm:h-4" />
                     </div>
 
                     <motion.div
@@ -348,7 +348,7 @@ export function GitHubActivity() {
                       whileInView={{ opacity: 1 }}
                       viewport={{ once: true, margin: "-40px" }}
                       transition={{ duration: 0.25 }}
-                      className="flex gap-[4px]"
+                      className="flex gap-[3px]"
                     >
                       {weeks.map((week, colIdx) => (
                         <motion.div
@@ -361,7 +361,7 @@ export function GitHubActivity() {
                             delay: Math.min(colIdx * 0.006, 0.32),
                             ease: "easeOut",
                           }}
-                          className="grid grid-rows-7 gap-[4px]"
+                          className="grid grid-rows-7 gap-[3px]"
                         >
                           {week.map((day, rowIdx) => {
                             if (!day) {
@@ -369,7 +369,7 @@ export function GitHubActivity() {
                                 <span
                                   key={`empty-${colIdx}-${rowIdx}`}
                                   aria-hidden="true"
-                                  className="h-[13px] w-[13px] rounded-[3px] opacity-0"
+                                  className="h-[15px] w-[15px] rounded-[3px] opacity-0 sm:h-4 sm:w-4"
                                 />
                               );
                             }
@@ -403,10 +403,12 @@ export function GitHubActivity() {
                                   });
                                 }}
                                 onBlur={() => setHovered(null)}
-                                className={`h-[13px] w-[13px] shrink-0 rounded-[3px] transition-transform duration-150 ease-out hover:z-20 hover:scale-125 hover:ring-1 hover:ring-white/40 focus:z-20 focus:scale-125 focus:outline-none ${
-                                  LEVEL_CLASSES[day.level]
-                                }`}
-                              />
+                                className={`flex h-[15px] w-[15px] shrink-0 select-none items-center justify-center rounded-[3px] font-mono leading-none tracking-tighter tabular-nums transition-transform duration-150 ease-out hover:z-20 hover:scale-125 hover:ring-1 hover:ring-white/40 focus:z-20 focus:scale-125 focus:outline-none sm:h-4 sm:w-4 ${
+                                  day.count >= 10 ? "text-[7px]" : "text-[8px]"
+                                } ${LEVEL_CLASSES[day.level]}`}
+                              >
+                                {day.count > 0 ? day.count : null}
+                              </button>
                             );
                           })}
                         </motion.div>
