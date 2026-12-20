@@ -29,6 +29,8 @@ export interface ExperienceItem {
   description: string;
   highlights: string[];
   current?: boolean;
+  image?: string;
+  fallbackImage?: string;
 }
 
 export interface SkillGroup {
@@ -358,26 +360,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: "culturace",
-    index: "10",
-    title: "Culturace 2026 — Fun Run Event Website",
-    category: "Personal",
-    domain: "fullstack",
-    filter: "personal",
-    org: "Masjid Merah Fun Run",
-    role: "Website & Proposal Lead",
-    period: "Sep 2026 – sekarang",
-    tech: ["Next.js", "Event Website", "Sponsorship Proposal"],
-    summary:
-      "Website acara 5K fun run beserta proposal sponsorship untuk Masjid Merah Fun Run 2026.",
-    points: [
-      "Membangun website acara Masjid Merah Fun Run 2026.",
-      "Menyusun proposal sponsorship, termasuk RAB 16 item sebesar Rp 247,5 juta dan target 1.750 pelari.",
-    ],
-  },
-  {
     id: "langit",
-    index: "11",
+    index: "10",
     title: "Langit.in — Climate Forecasting System for East Java",
     category: "Akademik",
     domain: "ai-data",
@@ -396,7 +380,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "erp",
-    index: "12",
+    index: "11",
     title: "ERP Supply Chain Data Mart — Production Module",
     category: "Akademik",
     domain: "ai-data",
@@ -417,56 +401,62 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: "academic-2025",
+    period: "2025",
+    title: "Data Science & GIS",
+    organization: "Politeknik Elektronika Negeri Surabaya (PENS)",
+    type: "Akademik",
+    image: "/images/projects/sidesa.png",
+    description:
+      "Mengerjakan rangkaian proyek analitik: SiDesa (GIS), EcoScan (CNN), Langit.in (Time-Series), dan ERP Supply Chain Data Mart (ETL).",
+    highlights: [
+      "Membangun dasbor spasial SiDesa (GIS) untuk membaca ketimpangan pembangunan desa di Jawa Timur serta klasifikasi citra EcoScan (CNN).",
+      "Mengembangkan model peramalan iklim Langit.in (Time-Series) dan pipeline ETL fact–dimension ERP Supply Chain Data Mart.",
+    ],
+  },
+  {
     id: "pt-jai-intern",
-    period: "Jan 2026 – Jun 2026",
-    title: "Full Stack Web Developer Intern",
+    period: "Jan – Jun 2026",
+    title: "Magang PT JAI",
     organization: "PT. Jatim Autocomp Indonesia (PT JAI)",
     type: "Magang Industri",
     current: true,
+    image: "/images/timeline/jai-team.jpg",
+    fallbackImage: "/images/projects/e-permit-jai.png",
     description:
       "Merancang dan mengembangkan sistem internal pabrik berskala produksi menggunakan Next.js, TypeScript, dan PostgreSQL.",
     highlights: [
-      "Membangun Work Permit & Document Procedure Management System dengan RBAC 8 role, alur persetujuan multi-tahap, unggah JSA, dan notifikasi email event-driven.",
+      "Membangun Work Permit & Document Procedure System dengan RBAC 8 role, alur persetujuan multi-tahap, unggah JSA, dan notifikasi email event-driven.",
       "Mengembangkan E-Checksheet Production Floor QA App yang terintegrasi dengan pemindai genggam Zebra TC21 dan pengikatan perangkat berbasis QR.",
       "Menyelesaikan debugging lintas stack (cookie path, basePath fetch, query SQL) serta menyusun laporan dan presentasi sidang 23 slide.",
     ],
   },
   {
+    id: "personal-2026",
+    period: "Sep 2026 – Kini",
+    title: "Trading Bot & Proyek Mandiri",
+    organization: "Proyek Mandiri",
+    type: "Personal",
+    image: "/images/projects/tanyadoc.png",
+    description:
+      "Mengembangkan sistem AI dan aplikasi full-stack siap produksi: Crypto Trading Bot / Binance MACD Dashboard, TanyaDoc (Enterprise Document RAG), NUSARISK, dan Churn Retention AI.",
+    highlights: [
+      "Membangun terminal Crypto Trading Bot / Binance MACD Dashboard (confirmed candle close, Paper & Binance Testnet, idempotensi Neon PostgreSQL).",
+      "Merilis TanyaDoc (Enterprise Document RAG dengan Hybrid Search pgvector + BM25), NUSARISK (IndoBERT ONNX + LightGBM), dan Churn Retention AI.",
+    ],
+  },
+  {
     id: "beyond-ai-thesis",
     period: "2026",
-    title: "Applied Data Science — Proyek Akhir (Skripsi)",
-    organization: "Politeknik Elektronika Negeri Surabaya (PENS / EEPIS)",
+    title: "Beyond AI (Skripsi)",
+    organization: "Proyek Akhir D4 Applied Data Science — PENS",
     type: "Akademik",
+    image: undefined,
     description:
-      "Meneliti dan membangun Beyond AI: platform peringkasan percakapan klinis psikologis berbahasa Indonesia menjadi catatan SOAP.",
+      "Platform peringkasan percakapan klinis psikologis berbahasa Indonesia menjadi catatan SOAP terstruktur menggunakan Faster-Whisper, Sentence Transformers, pgvector, FastAPI, dan Gemini API.",
     highlights: [
-      "Mengorkestrasi pipeline audio-to-SOAP menggunakan Faster-Whisper, Sentence Transformers, pgvector, FastAPI, dan Gemini API dalam container Docker.",
-      "Mengevaluasi kualitas ringkasan dengan ROUGE, BERTScore, serta validasi rubrik psikolog.",
-    ],
-  },
-  {
-    id: "personal-2026",
-    period: "Sep 2026 – sekarang",
-    title: "Crypto Trading Bot Platform & Culturace 2026",
-    organization: "Proyek Mandiri & Komunitas",
-    type: "Personal",
-    description:
-      "Mengembangkan platform eksekusi webhook trading idempoten (FastAPI + ccxt) serta website acara Masjid Merah Fun Run 2026.",
-    highlights: [
-      "Implementasi validasi signature webhook, manajemen risiko (leverage, TP/SL, harga likuidasi), dan dasbor Next.js.",
-      "Merilis website event 5K fun run dengan target 1.750 pelari dan penyusunan RAB sponsorship.",
-    ],
-  },
-  {
-    id: "academic-2025",
-    period: "2025",
-    title: "Proyek Data Science, GIS & Data Engineering",
-    organization: "Politeknik Elektronika Negeri Surabaya (PENS / EEPIS)",
-    type: "Akademik",
-    description:
-      "Mengerjakan rangkaian proyek analitik: SiDesa (GIS), EcoScan (CNN), Langit.in (Time-Series), dan ERP Supply Chain Data Mart (ETL).",
-    highlights: [
-      "Membangun model klasifikasi citra, peramalan iklim multi-tahun, dasbor spasial desa, dan skema fact–dimension.",
+      "Mengorkestrasi pipeline audio-to-SOAP dua tahap dalam container Docker dengan pencarian semantik pgvector.",
+      "Mengevaluasi kualitas ringkasan klinis menggunakan metrik ROUGE, BERTScore, serta validasi rubrik psikolog.",
     ],
   },
 ];
